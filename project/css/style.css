@@ -1,0 +1,432 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  padding: 30px;
+  color: #333;
+}
+.ui-header {
+    background-color: #2688a4;
+    color: #fff;
+    padding: 20px 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.ui-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+/* ================= HEADER ================= */
+/* Dashboard Container - Main layout */
+.dashboard-container {
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+}
+
+.dashboard-title {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Card Grid Layout */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Base Card Styling */
+.card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e1e8ed;
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #7f8c8d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-value {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* Specific Card Colors/Icons (Optional enhancements) */
+#total-claims-card { border-left: 4px solid #3498db; }
+#approved-claims-card { border-left: 4px solid #2ecc71; }
+#pending-claims-card { border-left: 4px solid #f1c40f; }
+#reimbursed-card { border-left: 4px solid #9b59b6; }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+
+
+/* Form container base styles */
+.form-container {
+  position:relative;
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  display: none; 
+}
+
+
+.form-active {
+  display: block;
+}
+
+.form-container form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+
+.form-container form > * {
+  min-width: 0; 
+}
+
+/* Full-width fields (span both columns) */
+/* #category,
+#date,
+#amount,
+#receipt,
+#status,
+.submitBtn,
+.cancelBtn {
+  grid-column: span 2;
+} */
+
+/* Input, select, textarea styles */
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Error message styling */
+.error-message {
+  margin-top:20px;
+  font-size: 0.8rem;
+  color: red;
+  display: none;
+}
+
+input:invalid + .error-message {
+  display: block;
+}
+
+/* Submit button */
+.submitBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cancelBtn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #555;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Optional: Hover effect for cancel button */
+.cancelBtn:hover {
+  color: #000;
+}   
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* File input styling */
+input[type="file"] {
+    padding: 5px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+header h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+#saveClaim {
+  /* margin-left:-400px; */
+  background: #4caf50;
+  width: 200px;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+#saveClaim:hover {
+  background: #45a049;
+}
+#add{
+  display:flex;
+  justify-content:space-between;
+}
+/* ================= CONTROLS ================= */
+
+.controls {
+    width: 300px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.controls input,
+.controls select {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* ================= TABLE ================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+th {
+  background: #2f80ed;
+  color: white;
+  padding: 12px;
+  font-weight: 500;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f9f9f9;
+}
+
+/* button {
+  padding: 6px 12px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+} */
+
+button.edit {
+  background: #ffa726;
+  color: white;
+}
+
+button.delete {
+  background: #e53935;
+  color: white;
+}
+
+button.edit:hover {
+  background: #fb8c00;
+}
+
+button.delete:hover {
+  background: #c62828;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+}
+
+/* ================= FORM ================= */
+
+form {
+  background: white;
+  padding: 30px;
+  width: 380px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;   /* 🔥 Yaha gap added */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+form input,
+form select {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: #2f80ed;
+}
+.input-error {
+    border: 1px solid #cc0033 !important;
+    padding-top:10px !important;
+}
+
+.input-error + .error-message {
+    visibility: visible;
+}
+
+/* Form Buttons */
+form button[type="submit"] {
+  background: #2f80ed;
+  color: white;
+}
+
+form button[type="submit"]:hover {
+  background: #1565c0;
+}
+
+#cancelBtn {
+  background: #9e9e9e;
+  color: white;
+}
+
+#cancelBtn:hover {
+  background: #757575;
+}
+
+/* ================= ERROR ================= */
+
+.error {
+  font-size: 12px;
+  color: red;
+  margin-top: -10px;
+}
+.error-message {
+    color: #cc0033;
+    font-size: 12px;
+    display: block; /* New line me lane ke liye */
+    margin-top: -2px; 
+    margin-bottom: 10px;
+    visibility: hidden; /* Pehle invisible rakhein */
+}
+
+/* ================= DELETE MODAL ================= */
+
+.confirm-box {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#confirmDelete {
+  background: #e53935;
+  color: white;
+}
+
+#cancelDelete {
+  background: #9e9e9e;
+  color: white;
+}

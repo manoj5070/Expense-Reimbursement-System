@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Reimbursement System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="ui-header">
+        <h2>Expense Reimbursement System</h2>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- <h1 class="dashboard-title">Claims Overview</h1> -->
+        <div class="card-grid">
+            <div class="card" id="total-claims-card">
+                <h3>Total Claims</h3>
+                <p class="card-value" id="total-claims">0</p>
+            </div>
+            <div class="card" id="approved-claims-card">
+                <h3>Approved Claims</h3>
+                <p class="card-value" id="approved-claims">0</p>
+            </div>
+            <div class="card" id="pending-claims-card">
+                <h3>Pending Claims</h3>
+                <p class="card-value" id="pending-claims">0</p>
+            </div>
+
+            <div class="card" id="reimbursed-card">
+                <h3>Total Reimbursed</h3>
+                <p class="card-value" id="total-reimbursed">$0</p>
+            </div>
+        </div>
+    </div>
+    <div class="form-container" id="relative">
+        <h2>Expense Claim Form</h2>
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" id="claimId" name="claimId">
+
+            <div id="rows">
+            <label for="employeeName">Employee Name:</label>
+            <input type="text" id="employeeName" name="employeeName" required>
+            <span class="error-message" id="employeeName-error">Required, Minimum 3 characters</span>
+            </div>
+
+            <div id="rows">
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error-message" id="employeeemail-error">Required, Valid email format</span>
+            </div>
+
+            <div id="rows">
+            <label for="phone">Phone Number:</label>
+            <input type="number" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required>
+            <span class="error-message" id="employeephone-error">Required, Indian format, Multiple allowed but one required</span>
+            </div>
+
+            <div id="rows">
+            <label for="department">Department:</label>
+            <input type="text" id="department" name="department" required>
+            <span class="error-message" id="employeedepartment-error">Required</span>
+            </div>
+
+            <div id="rows">
+            <label for="category">Expense Category:</label>
+            <select id="category" name="category" required>
+                <option value="">-- Select Category --</option>
+                <option value="Travel">Travel</option>
+                <option value="Food">Food</option>
+                <option value="Accommodation">Accommodation</option>
+                <option value="Office Supplies">Office Supplies</option>
+            </select>
+            <span class="error-message" id="employeecategory-error">Required</span>
+            </div>
+
+            <div id="rows">
+            <label for="date">Expense Date:</label>
+            <input type="date" id="date" name="date" required>
+            <span class="error-message" id="employeedate-error">Required</span>
+            </div>
+
+            <div id="rows">
+            <label for="amount">Amount (₹):</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" required>
+            <span class="error-message" id="employeeamount-error">Minimum ₹100, Maximum ₹50,000</span>
+            </div>
+
+            <div id="rows">
+            <label for="receipt">Receipt Uploaded:</label>
+            <input type="file" id="receipt" name="receipt" accept=".jpg,.jpeg,.png,.pdf">
+            <span class="error-message" id="employeereceipt-error">error</span>
+            </div>
+            <div id="rows">
+            <label for="status">Approval Status:</label>
+            <select id="status" name="status" required>
+                <option value="">-- Select Status --</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            <span class="error-message" id="employeestatus-error">Required</span>
+            </div>
+            <button type="submit" class="submitBtn">Submit Claim</button>
+            <button type="button" class="cancelBtn">X</button>
+        </form>
+    </div>
+    <header>
+    </header>
+    <div id="add"><button id="saveClaim">+ Save Claim</button>
+        <section class="controls"><input type="text" id="searchInput" placeholder="Search expenses..."></section>
+    </div>
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Claim ID</th>
+                <th>Employee Name</th>
+                <th>Email Address</th>
+                <th>Phone Number</th>
+                <th>Department</th>
+                <th>Expense Category</th>
+                <th>Expense Date</th>
+                <th>Amount</th>
+                <th>Receipt Uploaded</th>
+                <th>Approval Status</th>
+                <th>Actions (Edit / Delete)</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+
+        </tbody>
+    </table>
+
+    <div id="deleteModal" class="modal">
+        <div class="confirm-box">
+            <h3>Are you sure you want to delete this shipment?</h3>
+            <button id="confirmDelete">Yes</button>
+            <button id="cancelDelete">No</button>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
